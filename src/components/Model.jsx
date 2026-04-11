@@ -1,28 +1,32 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useRef } from "react";
 import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 
 import vertexShader from "../shaders/Vertex.glsl";
 import fragmentShader from "../shaders/Fragment.glsl";
+import { useFrame } from "@react-three/fiber";
 
 const Model = () => {
-  const material = useMemo(() => {
-    return new THREE.ShaderMaterial({
-      vertexShader,
-      fragmentShader,
-      uniforms: {
-        uTime: { value: 0 },
-      },
-    });
-  }, []);
+  const materialRef = useRef()
 
+useFrame((state) => {
+  materialRef.current.uniforms.uTime.value = state.clock.elapsedTime
+})
   return (
     <>
       <ambientLight intensity={2} />
       <OrbitControls />
-      <mesh material={material}>
-        <sphereGeometry args={[1, 64, 64]} />
-      </mesh>
+      <mesh>
+    <sphereGeometry args={[1, 64]} />
+    <rawShaderMaterial
+      ref={materialRef}
+      uniforms={{
+        uTime: { value: 0 }
+      }}
+      vertexShader={vertexShader}
+      fragmentShader={fragmentShader}
+    />
+  </mesh>
     </>
   );
 };

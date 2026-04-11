@@ -1,5 +1,6 @@
 precision mediump float;
 
+uniform float uTime;
 struct Light {
     vec3 position;
     vec3 color;
@@ -50,6 +51,18 @@ void main() {
     // light1.color = vec3(1.0, 1.0, 1.0);
     // light1.intensity = 2.0;
     // vec3 color = light1.color * light1.intensity;
-    vec3 color = clamp(vec3(2.0, 1.0, -1.0), 0.0, 1.0);
+    // vec3 color = clamp(vec3(2.0, 1.0, -1.0), 0.0, 1.0);
+    // vec3 color = vec3(0.1, 0.8, 0.3);
+    // color.x = abs(sin(uTime))*0.2;
+    // color.y = abs(sin(uTime))*0.5;
+    // color.z = abs(sin(uTime))*0.8;
+
+    vec3 red = vec3(1.0, 0.0, 0.0);
+    vec3 blue = vec3(0.0, 0.0, 1.0);
+
+// float t = abs(sin(uTime)); // 0 → 1
+// float t = abs(cos(uTime)); // 1 → 0
+
+    vec3 color = mix(red, blue, 1.0);
     gl_FragColor = vec4(color, 1.0);
 }
