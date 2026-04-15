@@ -1,14 +1,17 @@
 precision mediump float;
 
-attribute vec3 position;
+// attribute vec3 position;
 
-uniform mat4 projectionMatrix;
-uniform mat4 modelViewMatrix;
+// uniform mat4 projectionMatrix;
+// uniform mat4 modelViewMatrix;
 
-uniform mat4 modelMatrix;
-uniform mat4 viewMatrix;
-
+// uniform mat4 modelMatrix;
+// uniform mat4 viewMatrix;
 uniform float uTime;
+
+varying vec2 vUv;
+varying vec3 vNormal;
+
 
 void main() {
 //     Easy memory trick
@@ -23,6 +26,17 @@ void main() {
     // vec3 pos = position;
     // pos.y += sin(uTime);
     // gl_Position = vec4(pos, 1.0);
+    vUv = uv;
 
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    vec3 pos = position;
+
+    // cloth wave motion
+    pos.z += sin(pos.x * 5.0 + uTime * 2.0) * 0.15;
+    pos.z += cos(pos.y * 5.0 + uTime * 2.0) * 0.15;
+
+    // lighting fix
+    vNormal = normalMatrix * normal;
+
+
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
 }

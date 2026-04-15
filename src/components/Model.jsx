@@ -17,8 +17,9 @@ useFrame((state) => {
       <ambientLight intensity={2} />
       <OrbitControls />
       <mesh>
-    <sphereGeometry args={[1, 64]} />
-    <rawShaderMaterial
+    <planeGeometry args={[1, 1, 128, 128]} />
+    <shaderMaterial
+      side={THREE.DoubleSide}
       ref={materialRef}
       uniforms={{
         uTime: { value: 0 }
